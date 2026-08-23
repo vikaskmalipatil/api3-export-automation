@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}Buyer Discovery | EmailPro{% endblock %}
+
+{% block content %}
+<div class="card" style="margin-bottom: 2rem;">
+    <h2><i class="fas fa-search" style="color: var(--accent-cyan);"></i> Find Buyers</h2>
+    <p style="color: var(--text-secondary);">Discover potential buyers using target keywords across various platforms.</p>
+    
+    <form action="{{ url_for('search_view') }}" method="POST">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+                <label for="keyword">Target Product</label>
+                <input type="text" id="keyword" name="keyword" class="form-control" value="Singing Bowls" required>
+            </div>
+            <div class="form-group">
+                <label for="intent_keywords">Buyer Keywords (Optional)</label>
+                <input type="text" id="intent_keywords" name="intent_keywords" class="form-control" placeholder="Importer, Distributor, Wholesaler...">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label>Sources</label>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <label style="font-weight: normal;"><input type="checkbox" name="sources" value="Google/Web" checked> Google/Web</label>
+                <label style="font-weight: normal;"><input type="checkbox" name="sources" value="Business Directories" checked> Business Directories</label>
+                <label style="font-weight: normal;"><input type="checkbox" name="sources" value="Company Websites" checked> Company Websites</label>
+                <label style="font-weight: normal; color: var(--text-secondary);"><input type="checkbox" name="sources" value="LinkedIn"> LinkedIn (Demo Adapter)</label>
+                <label style="font-weight: normal; color: var(--text-secondary);"><input type="checkbox" name="sources" value="Facebook"> Facebook (Demo Adapter)</label>
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> Search Buyers</button>
+    </form>
+</div>
+
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h3>Discovered Buyers</h3>
+        <span class="badge badge-business">Total: {{ buyers|length }}</span>
+    </div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Company</th>
+                    <th>Email</th>
+                    <th>Website</th>
+                    <th>Country</th>
+                    <th>Source</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for buyer in buyers[-50:] %}
+                <tr>
+                    <td>{{ buyer.buyer_name }}</td>
+                    <td>{{ buyer.company_name }}</td>
+                    <td>{{ buyer.email_address }}</td>
+                    <td>
+                        {% if buyer.website != 'N/A' %}
+                        <a href="{{ buyer.website }}" target="_blank" style="color: var(--accent-cyan);">Link</a>
+                        {% else %}
+                        N/A
+                        {% endif %}
+                    </td>
+                    <td>{{ buyer.country }}</td>
+                    <td>{{ buyer.source_platform }}</td>
+                    <td>
+                        {% if buyer.validation_status == 'Valid' %}
+                        <span class="badge badge-delivered">Valid</span>
+                        {% else %}
+                        <span class="badge badge-failed">Invalid</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{{ url_for('delete_buyer', email=buyer.email_address) }}" class="btn btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem; background-color: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid var(--danger);" onclick="return confirm('Are you sure you want to delete this email?');">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" style="text-align: center; color: var(--text-secondary); padding: 2rem;">No buyers found yet. Run a search to begin discovery.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% if buyers|length > 50 %}
+        <p style="text-align: center; color: var(--text-secondary); font-size: 0.85rem; margin-top: 1rem;">Showing last 50 entries...</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

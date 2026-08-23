@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+env/
+ENV/
+
+# Database
+*.db
+*.sqlite3
+
+# Environment variables
+.env
+
+# Uploads
+uploads/
+!uploads/.gitkeep
+
+# Data files
+data/*.csv
+!data/buyers_demo.csv

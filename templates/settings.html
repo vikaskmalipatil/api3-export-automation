@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Settings | EmailPro{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <h2 style="margin-bottom: 2rem;"><i class="fas fa-cog" style="color: var(--accent-cyan);"></i> System Settings</h2>
+    
+    <form action="{{ url_for('settings') }}" method="POST">
+        <div class="card" style="margin-bottom: 2rem;">
+            <h3 style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--card-border); padding-bottom: 0.5rem;">
+                <i class="fas fa-envelope"></i> SMTP Configuration
+            </h3>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label>SMTP Host</label>
+                    <input type="text" class="form-control" value="{{ config.SMTP_HOST }}" disabled>
+                </div>
+                <div class="form-group">
+                    <label>SMTP Port</label>
+                    <input type="text" class="form-control" value="{{ config.SMTP_PORT }}" disabled>
+                </div>
+                <div class="form-group">
+                    <label>SMTP Username</label>
+                    <input type="text" class="form-control" value="{{ config.SMTP_USERNAME or 'Not Set' }}" disabled>
+                </div>
+                <div class="form-group">
+                    <label>Sender Email</label>
+                    <input type="text" class="form-control" value="{{ config.SENDER_EMAIL or 'Not Set' }}" disabled>
+                </div>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.5rem;">
+                * Credentials are loaded from the .env file for security.
+            </p>
+        </div>
+        
+        <div class="card" style="margin-bottom: 2rem;">
+            <h3 style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--card-border); padding-bottom: 0.5rem;">
+                <i class="fas fa-robot"></i> AI Configuration
+            </h3>
+            
+            <div class="form-group">
+                <label>Gemini API Status</label>
+                {% if config.GEMINI_API_KEY %}
+                    <div style="padding: 0.75rem; background: rgba(16, 185, 129, 0.1); border: 1px solid var(--success); border-radius: 0.5rem; color: var(--success); display: inline-flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-check-circle"></i> API Key is Configured
+                    </div>
+                {% else %}
+                    <div style="padding: 0.75rem; background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); border-radius: 0.5rem; color: var(--danger); display: inline-flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-exclamation-triangle"></i> API Key is Missing
+                    </div>
+                {% endif %}
+            </div>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.5rem;">
+                * The actual key is securely stored in environment variables and will not be displayed here.
+            </p>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Refresh Configuration</button>
+    </form>
+</div>
+{% endblock %}

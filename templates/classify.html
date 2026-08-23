@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Classify Emails | EmailPro{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h2><i class="fas fa-robot" style="color: var(--accent-cyan);"></i> AI Email Classification</h2>
+    <div>
+        <a href="{{ url_for('export_classified') }}" class="btn btn-secondary" style="margin-right: 1rem;">
+            <i class="fas fa-download"></i> Export CSV
+        </a>
+        <form action="{{ url_for('classify') }}" method="POST" style="display: inline;">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-magic"></i> Classify All Unclassified
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Email Address</th>
+                    <th>Category</th>
+                    <th>Source Platform</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for email in emails %}
+                <tr>
+                    <td>{{ email.email_address }}</td>
+                    <td>
+                        {% if email.category == 'BUSINESS' %}
+                            <span class="badge badge-business">BUSINESS</span>
+                        {% elif email.category == 'INDIVIDUAL' %}
+                            <span class="badge badge-individual">INDIVIDUAL</span>
+                        {% else %}
+                            <span style="color: var(--text-secondary); font-size: 0.85rem;">Unclassified</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ email.source_platform }}</td>
+                    <td>
+                        <a href="{{ url_for('delete_buyer', email=email.email_address) }}" class="btn btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem; background-color: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid var(--danger);" onclick="return confirm('Delete this email?');">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3" style="text-align: center; color: var(--text-secondary); padding: 2rem;">
+                        No emails found. Please upload a CSV list first.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

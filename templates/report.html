@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}Campaign Reports | EmailPro{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h2><i class="fas fa-chart-pie" style="color: var(--accent-cyan);"></i> Delivery Performance</h2>
+    {% if latest_campaign %}
+    <a href="{{ url_for('download_report') }}" class="btn btn-primary">
+        <i class="fas fa-download"></i> Download Report
+    </a>
+    {% endif %}
+</div>
+
+<div class="dashboard-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+    <div class="card stat-card" style="padding: 1rem;">
+        <div class="stat-number" style="font-size: 1.5rem;">{{ stats.total }}</div>
+        <div class="stat-label">Total Found</div>
+    </div>
+    <div class="card stat-card" style="padding: 1rem;">
+        <div class="stat-number" style="font-size: 1.5rem;">{{ stats.valid }}</div>
+        <div class="stat-label">Valid Emails</div>
+    </div>
+    <div class="card stat-card" style="padding: 1rem;">
+        <div class="stat-number" style="font-size: 1.5rem;">{{ stats.new_recipients }}</div>
+        <div class="stat-label">New Recipients</div>
+    </div>
+    <div class="card stat-card" style="padding: 1rem;">
+        <div class="stat-number" style="font-size: 1.5rem;">{{ stats.contacted }}</div>
+        <div class="stat-label">Already Contacted</div>
+    </div>
+    <div class="card stat-card" style="padding: 1rem;">
+        <div class="stat-number" style="font-size: 1.5rem;">{{ stats.sent }}</div>
+        <div class="stat-label">Sent</div>
+    </div>
+    <div class="card stat-card" style="padding: 1rem;">
+        <div class="stat-number" style="font-size: 1.5rem;">{{ stats.failed }}</div>
+        <div class="stat-label">Failed</div>
+    </div>
+    <div class="card stat-card" style="padding: 1rem;">
+        <div class="stat-number" style="font-size: 1.5rem;">{{ stats.success_rate }}%</div>
+        <div class="stat-label">Success Rate</div>
+    </div>
+</div>
+
+{% if latest_campaign %}
+<div class="card" style="margin-bottom: 2rem; background: linear-gradient(to right, rgba(30, 41, 59, 0.5), rgba(15, 23, 42, 0.8));">
+    <div style="margin-bottom: 1rem;">
+        <h4 style="margin: 0 0 0.5rem 0;">Latest Activity: {{ latest_campaign.subject }}</h4>
+        <p style="color: var(--text-secondary); margin: 0; font-size: 0.9rem;">
+            Last processed on {{ latest_campaign.created_at }} 
+        </p>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+    <div class="card">
+        <h3 style="color: var(--success); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fas fa-check-circle"></i> Delivered Emails
+        </h3>
+        <p style="color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.9rem;">Successfully reached recipients.</p>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+            {% for r in recipients if r.status == 'Delivered' %}
+            <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--card-border); color: var(--text-secondary); display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-check" style="color: var(--success); font-size: 0.8rem;"></i> {{ r.email_address }}
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    
+    <div class="card">
+        <h3 style="color: var(--danger); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fas fa-times-circle"></i> Failed Deliveries
+        </h3>
+        <p style="color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.9rem;">Emails requiring review or retry.</p>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+            {% for r in recipients if r.status == 'Failed' %}
+            <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--card-border); color: var(--text-secondary);">
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                    <i class="fas fa-times" style="color: var(--danger); font-size: 0.8rem;"></i> {{ r.email_address }}
+                </div>
+                <div style="font-size: 0.8rem; color: #F87171; padding-left: 1.5rem;">{{ r.error }}</div>
+            </li>
+            {% else %}
+            <li style="color: var(--text-secondary); font-style: italic;">No failed deliveries.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% else %}
+<div class="card" style="text-align: center; padding: 3rem;">
+    <i class="fas fa-inbox" style="font-size: 3rem; color: var(--text-secondary); margin-bottom: 1rem;"></i>
+    <h3>No Campaigns Sent Yet</h3>
+    <p style="color: var(--text-secondary);">Your campaign delivery reports will appear here once you send your first email campaign.</p>
+    <a href="{{ url_for('send_campaign_route') }}" class="btn btn-primary" style="margin-top: 1rem;">Create Campaign</a>
+</div>
+{% endif %}
+{% endblock %}

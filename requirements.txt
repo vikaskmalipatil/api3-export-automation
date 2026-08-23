@@ -1,0 +1,7 @@
+Flask
+Werkzeug
+google-generativeai
+python-dotenv
+SQLAlchemy
+Flask-SQLAlchemy
+pandas

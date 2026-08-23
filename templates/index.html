@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | EmailPro{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .stat-card {
+        text-align: center;
+        padding: 1.5rem;
+    }
+    
+    .stat-number {
+        font-size: 2.2rem;
+        font-weight: bold;
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+        color: var(--text-secondary);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .pipeline {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #0F172A;
+        padding: 2rem;
+        border-radius: 1rem;
+        margin-bottom: 2rem;
+        border: 1px solid var(--card-border);
+    }
+
+    .pipeline-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        position: relative;
+        flex: 1;
+    }
+
+    .pipeline-step::after {
+        content: '→';
+        position: absolute;
+        right: -0.5rem;
+        top: 20%;
+        color: var(--card-border);
+        font-size: 1.5rem;
+    }
+    
+    .pipeline-step:last-child::after {
+        display: none;
+    }
+
+    .pipeline-icon {
+        font-size: 1.5rem;
+        color: var(--accent-cyan);
+        background: var(--card-bg);
+        width: 3rem;
+        height: 3rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        border: 1px solid var(--card-border);
+    }
+    
+    .pipeline-label {
+        font-size: 0.75rem;
+        font-weight: bold;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        text-align: center;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="card" style="margin-bottom: 2rem;">
+    <h2>Welcome to Export Automation System</h2>
+    <p style="color: var(--text-secondary);">End-to-end buyer discovery, classification, and outreach pipeline.</p>
+</div>
+
+<div class="pipeline">
+    <div class="pipeline-step">
+        <div class="pipeline-icon"><i class="fas fa-search"></i></div>
+        <div class="pipeline-label">Discovery</div>
+    </div>
+    <div class="pipeline-step">
+        <div class="pipeline-icon"><i class="fas fa-check-circle"></i></div>
+        <div class="pipeline-label">Validation</div>
+    </div>
+    <div class="pipeline-step">
+        <div class="pipeline-icon"><i class="fas fa-robot"></i></div>
+        <div class="pipeline-label">Classification</div>
+    </div>
+    <div class="pipeline-step">
+        <div class="pipeline-icon"><i class="fas fa-bullhorn"></i></div>
+        <div class="pipeline-label">Campaign</div>
+    </div>
+    <div class="pipeline-step">
+        <div class="pipeline-icon"><i class="fab fa-google"></i></div>
+        <div class="pipeline-label">Gmail</div>
+    </div>
+    <div class="pipeline-step">
+        <div class="pipeline-icon"><i class="fas fa-chart-bar"></i></div>
+        <div class="pipeline-label">Report</div>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <div class="card stat-card">
+        <div class="stat-number">{{ total_buyers }}</div>
+        <div class="stat-label">Total Buyers</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-number">{{ valid_emails }}</div>
+        <div class="stat-label">Valid Emails</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-number">{{ business_leads }}</div>
+        <div class="stat-label">Business Leads</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-number">{{ individual_leads }}</div>
+        <div class="stat-label">Individual Leads</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-number">{{ campaigns }}</div>
+        <div class="stat-label">Campaigns</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-number">{{ emails_sent }}</div>
+        <div class="stat-label">Emails Sent</div>
+    </div>
+</div>
+{% endblock %}
